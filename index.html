@@ -55,7 +55,7 @@ h3{font-size:17px;margin:0 0 6px}
 .tg b{display:block;line-height:1.2}.tg small{opacity:.85}
 .av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:700}
 .pb{padding:14px;display:flex;flex-direction:column;gap:8px;height:340px;overflow:auto}
-.msg{max-width:88%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--bub);overflow-wrap:anywhere;font-size:15px}
+.msg{flex:none;max-width:88%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--bub);overflow-wrap:anywhere;font-size:15px}
 .msg.c{align-self:flex-end;background:var(--out);border-radius:14px 14px 4px 14px}
 .msg .row{margin:8px 0 0}
 .hint{color:var(--mut);font-size:14px}
@@ -90,6 +90,7 @@ footer{margin-top:60px;color:var(--mut);font-size:14px}
     <button class="tab on" data-t="home">Home</button>
     <button class="tab" data-t="demo">Live demo</button>
     <button class="tab" data-t="flows">Workflows</button>
+    <button class="tab" data-t="contact">Contact</button>
   </nav>
   <button class="tog" id="tog" aria-label="Switch light and dark">&#9680;</button>
 </div></header>
@@ -163,6 +164,16 @@ footer{margin-top:60px;color:var(--mut);font-size:14px}
   <p class="cap"><b>Expiry.</b> A Schedule Trigger reads Reservations, finds Expired Lines, marks them expired and sends a Telegram message. A second branch runs Restock Totals and updates the sheet so the stock comes back.</p>
   <p class="cap"><b>Reorder alert.</b> Every Day 22:00, Read Stock, Find low Stock, then a Gmail message and a Telegram message.</p>
 </section>
+<section id="contact">
+  <h2>Contact</h2>
+  <p style="color:var(--ink);margin:0 0 8px;font-size:18px;font-weight:600">Ziad Elsawy &middot; AI and Workflow Automation Engineer</p>
+  <p style="color:var(--mut);margin:0">I build n8n workflows that take over repeated work, like the Dawaa pharmacy request and approval flow on Telegram. If you want to talk automation or this project, reach out.</p>
+  <div class="cards">
+    <a class="card" href="https://www.linkedin.com/in/ziad-elsawy-1226b3323/" style="text-decoration:none;color:inherit"><h3 style="margin:0 0 6px">LinkedIn</h3><p>linkedin.com/in/ziad-elsawy-1226b3323</p></a>
+    <a class="card" href="https://github.com/ZiadElsawy9" style="text-decoration:none;color:inherit"><h3 style="margin:0 0 6px">GitHub</h3><p>github.com/ZiadElsawy9</p></a>
+    <a class="card" href="mailto:ziadelsawy10@gmail.com" style="text-decoration:none;color:inherit"><h3 style="margin:0 0 6px">Email</h3><p>ziadelsawy10@gmail.com</p></a>
+  </div>
+</section>
 <footer>Dawaa &middot; <span lang="ar" dir="rtl">دواء</span> &middot; Made by Ziad Elsawy &middot; Nov 2026</footer>
 </main>
 
@@ -170,7 +181,7 @@ footer{margin-top:60px;color:var(--mut);font-size:14px}
 var LIVE_BOT_URL = "https://t.me/Ziad_alert_bot";
 
 /* tabs and theme */
-function go(t){['home','demo','flows'].forEach(function(id){document.getElementById(id).classList.toggle('on',id===t)});
+function go(t){['home','demo','flows','contact'].forEach(function(id){document.getElementById(id).classList.toggle('on',id===t)});
   document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});window.scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-t],[data-go]');if(b)go(b.dataset.t||b.dataset.go)});
 document.getElementById('tog').onclick=function(){var d=document.documentElement;var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
