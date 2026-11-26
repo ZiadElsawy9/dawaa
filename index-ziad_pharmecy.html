@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziad Elsawy | Automation builder</title>
+<meta name="description" content="Ziad Elsawy builds workflow automations with n8n. Project: a Telegram pharmacy request and stock system with a live demo.">
+<style>
+:root{--bg:#f5f7f6;--card:#fff;--card2:#eef2f1;--ink:#14201e;--mut:#5a6b68;--line:#dde5e3;--acc:#19c3a3;--acc2:#0f8f78;--accink:#04201a;--bub:#e6ecea;--out:#d8f5ee;--shadow:0 10px 40px rgba(0,0,0,.08)}
+[data-theme=dark]{--bg:#0b1211;--card:#121c1a;--card2:#0e1614;--ink:#e8f1ef;--mut:#8da29e;--line:#1f2f2c;--acc:#2dd4b4;--acc2:#19a58b;--accink:#04201a;--bub:#1b2a27;--out:#14574b;--shadow:0 10px 40px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .2s,color .2s}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-style:normal;font-weight:800}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tab{font:inherit;border:0;background:transparent;color:var(--mut);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--card);color:var(--acc);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.tog{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:999px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 80px}
+section{display:none}section.on{display:block}
+.hero{padding:28px 0 8px}
+.pill{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--acc);font-size:13px;background:var(--card)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 12px}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--mut);max-width:640px;font-size:18px}
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:12px;cursor:pointer;min-height:44px;text-decoration:none;font-weight:500}
+.btn:hover{border-color:var(--acc)}
+.btn.p{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
+.btn.ok{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
+.btn.no{color:#ff7a85;border-color:color-mix(in srgb,#ff7a85 40%,var(--line))}
+.btn.s{min-height:36px;padding:6px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--card2);color:var(--acc);font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:4px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:counter(s);color:var(--acc);font-weight:700}
+.demo{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+@media(min-width:960px){.demo{grid-template-columns:1.1fr 1fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.badge{font-size:12px;font-weight:600;color:var(--accink);background:var(--acc);padding:2px 10px;border-radius:999px}
+.tg{background:var(--acc2);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.tg b{display:block;line-height:1.2}.tg small{opacity:.85}
+.av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:700}
+.pb{padding:14px;display:flex;flex-direction:column;gap:8px;height:340px;overflow:auto}
+.msg{max-width:88%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--bub);overflow-wrap:anywhere;font-size:15px}
+.msg.c{align-self:flex-end;background:var(--out);border-radius:14px 14px 4px 14px}
+.msg .row{margin:8px 0 0}
+.hint{color:var(--mut);font-size:14px}
+.log{font:12.5px/21px ui-monospace,Menlo,Consolas,monospace}
+.log div:before{content:"● ";color:var(--acc)}
+.log .w:before{color:#e7b34a}
+.picker{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--card2)}
+.picker .btn{min-height:36px;padding:6px 12px;font-size:14px;border-radius:999px}
+.picker .btn.on{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
+.send{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.fake{flex:1;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--mut);font-size:14px}
+.sub2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:760px){.sub2{grid-template-columns:1fr 1fr}}
+.stock{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.stock small{display:block;color:var(--mut)}
+.good{color:var(--acc);font-weight:700}.low{color:#ff7a85;font-weight:700}
+.mail{padding:14px 16px;font-size:15px}
+.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:#161616}
+.scroll img{display:block;min-width:1100px;width:100%}
+.scroll.b img{min-width:760px}
+.cap{color:var(--mut);font-size:15px}
+.cap b{color:var(--ink)}
+.live{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer{margin-top:60px;color:var(--mut);font-size:14px}
+@media(max-width:640px){.bar{flex-wrap:wrap}.tabs{order:3;width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <div class="logo"><i>Z</i><span>Ziad Elsawy</span></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-t="home">Home</button>
+    <button class="tab" data-t="demo">Live demo</button>
+    <button class="tab" data-t="flows">Workflows</button>
+  </nav>
+  <button class="tog" id="tog" aria-label="Switch light and dark">&#9680;</button>
+</div></header>
+
+<main>
+<section id="home" class="on">
+  <div class="hero">
+    <span class="pill">n8n automation</span>
+    <h1>I automate the work<br>people repeat <em>every day</em>.</h1>
+    <p class="lead">I build n8n workflows that connect chat, spreadsheets and email. My first project runs a pharmacy on Telegram: requests, approval, stock and alerts.</p>
+    <div class="row"><button class="btn p" data-go="demo">Try the live demo</button><button class="btn" data-go="flows">See the workflows</button></div>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="num">1</span><h3>Customer asks on Telegram</h3><p>A customer sends a medicine name and quantity. The workflow matches it against the stock sheet and reserves the item.</p></div>
+    <div class="card"><span class="num">2</span><h3>Pharmacist decides in one tap</h3><p>The request lands in Telegram with Approve and Reject buttons. The customer is told the result.</p></div>
+    <div class="card"><span class="num">3</span><h3>Stock keeps itself right</h3><p>Reservations that are never collected expire and the stock comes back. Low stock goes to the pharmacist by email and Telegram at 22:00.</p></div>
+  </div>
+  <div class="card">
+    <h2>Pharmacy request and stock automation</h2>
+    <p>Project 1. Two n8n workflows: one for requests and approvals, one for expiry, reorder alerts and errors.</p>
+    <div class="chips"><span class="chip">n8n</span><span class="chip">Telegram bot</span><span class="chip">Google Sheets</span><span class="chip">Gmail</span><span class="chip">JavaScript</span></div>
+    <ol class="steps">
+      <li>A customer sends a medicine request to the pharmacy Telegram bot.</li>
+      <li>The workflow checks the request against the stock sheet and reserves the item.</li>
+      <li>The pharmacist gets the request in Telegram and taps Approve.</li>
+      <li>A reservation that is never collected expires, and the stock goes back to the sheet.</li>
+      <li>Medicines at or below their reorder level go into one low-stock email to the pharmacist.</li>
+    </ol>
+  </div>
+  <div class="live" id="liveHome"></div>
+</section>
+
+<section id="demo">
+  <h2>Live demo</h2>
+  <p class="hint">Runs in your browser with sample medicines and stock. It follows the same steps as the real workflow but is not connected to the live bot.</p>
+  <div class="demo">
+    <div class="panel">
+      <div class="tg"><div class="av">Rx</div><div><b>Pharmacy bot</b><small>Customer chat</small></div></div>
+      <div class="pb" id="chat"></div>
+      <div class="picker" id="picker"></div>
+      <div class="send"><div class="fake">Pick a request above</div><button class="btn p s" data-a="send">Send</button></div>
+    </div>
+    <div class="panel">
+      <div class="ph">Execution log <span class="badge" id="status">idle</span></div>
+      <div class="pb log" id="log"></div>
+    </div>
+    <div class="panel">
+      <div class="tg" style="background:#2b7bb9"><div class="av">Dr</div><div><b>Pharmacists</b><small>Telegram group</small></div></div>
+      <div class="pb" id="ph"></div>
+      <div class="send"><button class="btn s" data-a="expire">Skip 2 hours</button><button class="btn s" data-a="reset">Reset</button></div>
+    </div>
+  </div>
+  <div class="sub2">
+    <div class="panel"><div class="ph">Stock sheet</div><div id="stock"></div></div>
+    <div class="panel"><div class="ph">Low-stock email to the pharmacist</div><div class="mail" id="mail"></div></div>
+  </div>
+  <div class="live" id="liveDemo"></div>
+</section>
+
+<section id="flows">
+  <h2>Workflows</h2>
+  <p class="hint">Two n8n workflows run the bot. Swipe sideways on a phone to see the whole canvas.</p>
+  <h3 style="margin-top:22px">1. Requests and approval</h3>
+  <div class="scroll"><img src="workflow.png" alt="n8n canvas: Telegram request flow on top, pharmacist approval flow below"></div>
+  <p class="cap"><b>Top row, customer request.</b> Telegram Trigger, Normalize Message, then an If that splits photo and text. The photo path runs Get a file and Prepare Prescription Read; the text path runs a Code node. Both go to AI Read Request (an HTTP request). Then Read Catalog, Match catalog and a Switch: a not-found reply, or One Row Per Medicine, Save Reservation Lines and another If. That If ends in Tell customer, or Take Stock Now, Update Stock and Confirm Reservation.</p>
+  <p class="cap"><b>Bottom row, pharmacist decision.</b> A second Telegram Trigger for button presses, then Parse Decision, Find Pending Line, Read Catalog (Decision), Apply Decision and Answer Query a callback. Line Updates and Update Lines write the result, and an Approved? check either takes the stock and tells the customer it was approved, or sends the other reply. The pharmacist's message is marked done.</p>
+  <h3 style="margin-top:28px">2. Expiry, reorder and errors</h3>
+  <div class="scroll b"><img src="workflow2.png" alt="n8n canvas: error handler, reservation expiry and the 22:00 reorder check"></div>
+  <p class="cap"><b>Error handling.</b> Error Trigger, Classify Error, Log Error to a sheet, Alert Team on Telegram, then an If that also sends a Gmail message.</p>
+  <p class="cap"><b>Expiry.</b> A Schedule Trigger reads Reservations, finds Expired Lines, marks them expired and sends a Telegram message. A second branch runs Restock Totals and updates the sheet so the stock comes back.</p>
+  <p class="cap"><b>Reorder alert.</b> Every Day 22:00, Read Stock, Find low Stock, then a Gmail message and a Telegram message.</p>
+</section>
+<footer>Ziad Elsawy &middot; Nov 2026</footer>
+</main>
+
+<script>
+var LIVE_BOT_URL = "https://t.me/Ziad_alert_bot";
+
+/* tabs and theme */
+function go(t){['home','demo','flows'].forEach(function(id){document.getElementById(id).classList.toggle('on',id===t)});
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});window.scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-t],[data-go]');if(b)go(b.dataset.t||b.dataset.go)});
+document.getElementById('tog').onclick=function(){var d=document.documentElement;var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+try{var th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+var hs=location.hash.slice(1);if(['home','demo','flows'].indexOf(hs)>-1)go(hs);
+if(LIVE_BOT_URL){['liveHome','liveDemo'].forEach(function(id){document.getElementById(id).innerHTML='<a class="btn p" target="_blank" rel="noopener" href="'+LIVE_BOT_URL+'">Try the live bot on Telegram</a><span class="hint">The real bot runs on my own n8n, so it only answers while my machine is online.</span>'})}
+
+/* simulator */
+var START=[{id:'p1',name:'Panadol 500 mg',stock:24,reorder:10},{id:'p2',name:'Brufen 400 mg',stock:14,reorder:10},{id:'p3',name:'Augmentin 1 g',stock:12,reorder:10},{id:'p4',name:'Concor 5 mg',stock:11,reorder:10}];
+var REQ=[{v:'p1-2',l:'Panadol x2',id:'p1',q:2},{v:'p2-3',l:'Brufen x3',id:'p2',q:3},{v:'p3-4',l:'Augmentin x4',id:'p3',q:4},{v:'p4-2',l:'Concor x2',id:'p4',q:2}];
+var S,status='idle';
+function reset(){S={meds:JSON.parse(JSON.stringify(START)),chat:[{f:'b',t:'Hi! Send a medicine name and quantity.'}],log:[],holds:[],pick:'p1-2',n:1};status='idle';render();}
+function med(id){return S.meds.filter(function(m){return m.id===id})[0]}
+function pending(){return S.holds.filter(function(h){return h.s==='pending'})[0]}
+function say(a){S.chat=S.chat.concat(a)}
+function lg(a,w){S.log=S.log.concat(a.map(function(t){return {t:t,w:w}}))}
+function send(){
+  var r=REQ.filter(function(x){return x.v===S.pick})[0],m=med(r.id);
+  if(pending()){lg(['Waiting: decide the open request first'],1);return render();}
+  if(m.stock<r.q){say([{f:'c',t:r.l},{f:'b',t:'Sorry, only '+m.stock+' of '+m.name+' left.'}]);lg(['Telegram Trigger: message received','Match Catalog: '+m.name,'Check Stock: not enough, request declined']);status='declined';return render();}
+  var id='R-'+('00'+S.n).slice(-3);S.n++;
+  lg(['Telegram Trigger: message received','Match Catalog: '+m.name,'Reserve Stock: '+r.q+' held, '+m.stock+' to '+(m.stock-r.q),'Notify Pharmacist: '+id+' with Approve / Reject']);
+  m.stock-=r.q;S.holds.push({id:id,m:r.id,q:r.q,s:'pending'});status='waiting';
+  say([{f:'c',t:r.l},{f:'b',t:'Request '+id+' received. Waiting for the pharmacist.'}]);render();
+}
+function approve(){var p=pending();if(!p)return;p.s='approved';status='approved';say([{f:'b',t:p.id+' approved: '+p.q+' x '+med(p.m).name+'. Reserved for 2 hours, pick up at the pharmacy.'}]);lg(['Approve callback: '+p.id,'Confirm Customer: reservation sent']);render();}
+function reject(){var p=pending();if(!p)return;med(p.m).stock+=p.q;S.holds=S.holds.filter(function(h){return h!==p});status='rejected';say([{f:'b',t:p.id+' was not approved. Please ask the pharmacy.'}]);lg(['Reject callback: '+p.id,'Release Stock: quantity restored']);render();}
+function expire(){var o=S.holds.filter(function(h){return h.s==='approved'});if(!o.length){lg(['Expiry sweep: nothing to expire'],1);return render();}
+  o.forEach(function(h){med(h.m).stock+=h.q});S.holds=S.holds.filter(function(h){return h.s!=='approved'});status='expired';say([{f:'b',t:o.length+' reservation(s) expired after 2 hours.'}]);lg(['Expiry sweep: '+o.length+' reservation(s) expired','Restore Stock: catalog updated']);render();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+  var p=pending(),low=S.meds.filter(function(m){return m.stock<=m.reorder});
+  var c=document.getElementById('chat');c.innerHTML=S.chat.map(function(m){return '<div class="msg '+(m.f==='c'?'c':'')+'">'+esc(m.t)+'</div>'}).join('');c.scrollTop=c.scrollHeight;
+  document.getElementById('picker').innerHTML=REQ.map(function(r){return '<button class="btn'+(r.v===S.pick?' on':'')+'" data-pick="'+r.v+'">'+r.l+'</button>'}).join('');
+  var l=document.getElementById('log');l.innerHTML=S.log.length?S.log.map(function(x){return '<div'+(x.w?' class="w"':'')+'>'+esc(x.t)+'</div>'}).join(''):'<div class="hint">Nothing yet. Pick a request and press Send.</div>';l.scrollTop=l.scrollHeight;
+  document.getElementById('status').textContent=status;
+  var ph='';
+  if(!p)ph+='<div class="msg"><span class="hint">Requests that need a decision appear here with Approve and Reject buttons.</span></div>';
+  else ph+='<div class="msg"><b>'+p.id+'</b><br>'+p.q+' x '+esc(med(p.m).name)+'<div class="row"><button class="btn ok s" data-a="approve">Approve</button><button class="btn no s" data-a="reject">Reject</button></div></div>';
+  S.holds.filter(function(x){return x.s==='approved'}).forEach(function(x){ph+='<div class="msg">'+x.id+' approved, held for pickup</div>'});
+  document.getElementById('ph').innerHTML=ph;
+  document.getElementById('stock').innerHTML=S.meds.map(function(m){return '<div class="stock"><div><b>'+esc(m.name)+'</b><small>Reorder level '+m.reorder+'</small></div><div class="'+(m.stock>m.reorder?'good':'low')+'">'+m.stock+'</div></div>'}).join('');
+  document.getElementById('mail').innerHTML=low.length?'<b>Low stock: '+low.length+(low.length===1?' medicine':' medicines')+'</b>'+low.map(function(m){return '<div>'+esc(m.name)+': '+m.stock+' left (reorder at '+m.reorder+')</div>'}).join(''):'<span class="hint">No email. Every medicine is above its reorder level.</span>';
+}
+document.getElementById('demo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick){S.pick=b.dataset.pick;return render();}
+  var a=b.dataset.a;if(a)({send:send,approve:approve,reject:reject,expire:expire,reset:reset})[a]();});
+reset();
+</script>
+</body>
+</html>
